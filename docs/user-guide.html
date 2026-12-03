@@ -95,6 +95,7 @@
     <div class="content-card">
 
       <h1>SenseCap T1000E Card User Guide</h1>
+      <p>This guide is for the SenseCAP T1000-E. For the MeshTracker X1, see the <a href="x1-user-guide.html">MeshTracker X1 User Guide</a>.</p>
 
       <div class="info-box important" id="id-change">
         <h3>Your aircraft ID is now 88xxxx &mdash; register it again</h3>
@@ -274,7 +275,7 @@
       <h4>Step 2: Check the prerequisites</h4>
       <p>A window lists what must be in place before you continue:</p>
       <ul>
-        <li><strong>Bootloader 0.11 or later</strong> installed on the device. This is a one-time USB step &mdash; see <a href="getting-started.html#step3">Getting Started, Step 3</a>.</li>
+        <li>A bootloader with Bluetooth updates: <strong>0.11 or later</strong>, or <strong>2.6.0</strong>. The flasher's <strong>Upgrade</strong> option installs 2.6.0. This is a one-time USB step &mdash; see <a href="getting-started.html">Getting Started</a>.</li>
         <li>SoftRF firmware <strong>VB008-z5 or later</strong> already running on the device.</li>
         <li>The <strong>nRF Device Firmware Update</strong> (DFU) app installed on your phone &mdash; use the <strong>Google Play</strong> or <strong>App Store</strong> buttons in the window.</li>
       </ul>
@@ -297,7 +298,7 @@
       <img src="images/OTA_4_Open_with_DFU.jpeg" alt="Open in menu with DFU app highlighted" class="step-img phone">
 
       <h4>Step 5: Select the target device</h4>
-      <p>The DFU app opens with the firmware file already filled in under <strong>File</strong>. Under <strong>Device</strong>, tap <strong>Select</strong> and choose <strong>AdaDFU</strong> from the list of Bluetooth devices.</p>
+      <p>The DFU app opens with the firmware file already filled in under <strong>File</strong>. Under <strong>Device</strong>, tap <strong>Select</strong> and choose your device from the list of Bluetooth devices. With bootloader 2.6.0 it's called <strong>T1KE_DFU</strong>; with older bootloaders it's <strong>AdaDFU</strong>.</p>
 
       <img src="images/OTA_5_Select_target_AdaDFU.jpeg" alt="DFU app with firmware file and AdaDFU device selected, ready to upload" class="step-img phone">
 

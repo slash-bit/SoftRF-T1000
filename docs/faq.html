@@ -68,7 +68,7 @@
 
       <h3 id="windows-error" class="faq-q">Windows says "file couldn't be copied", "device disappeared" or error 0x80070022</h3>
       <p>This is normal. The card installs the firmware and restarts so quickly that Windows loses the drive before it finishes the copy. The update has worked; press the button to start the device.</p>
-      <p>The one real problem to look out for is a <strong>broken download</strong>. If the firmware <code>.uf2</code> file is much smaller than about 900&nbsp;KB (for example around 220&nbsp;KB), or still has a <code>.crdownload</code> extension, the download was cut short. Download it again. The same applies to the bootloader flasher <code>.exe</code>, which should be about 15&nbsp;MB.</p>
+      <p>The one real problem to look out for is a <strong>broken download</strong>. If the firmware <code>.uf2</code> file is much smaller than about 900&nbsp;KB (for example around 220&nbsp;KB), or still has a <code>.crdownload</code> extension, the download was cut short. Download it again.</p>
 
       <h3 id="dont-recopy" class="faq-q">The LED is flickering after I copied the firmware. Should I copy it again?</h3>
       <p><strong>No.</strong> The flickering LED means the firmware is still being written. Wait until the card switches itself off (up to about 30 seconds), then press the button to start it. Copying the file again or unplugging the card during this time can leave it stuck in update mode (see <a href="#frozen">above</a>).</p>
@@ -78,7 +78,7 @@
       <p>Don't rely on <code>sw_version</code> in <code>settings.json</code>: it is only updated when settings are saved, so after an update it can still show the old version.</p>
 
       <h3 id="mac" class="faq-q">Can I set up a brand-new card from a Mac?</h3>
-      <p>Yes. The <a href="https://skysignals.app/mysoftrf/flasher.html">online Bootloader Flasher</a> runs in the browser and works on a Mac as well as on Windows, so you don't need the Windows <code>.exe</code> flasher. After flashing the bootloader, continue with the SoftDevice and firmware steps in <a href="getting-started.html#step3">Getting Started</a>.</p>
+      <p>Yes. The <a href="https://skysignals.app/mysoftrf/flasher.html">online flasher</a> runs in Chrome, Edge or Opera on a Mac, as well as on Windows, Linux and ChromeOS. It installs the bootloader and SoftRF in one go. Follow <a href="getting-started.html">Getting Started</a>.</p>
 
       <h2 id="tracking">Tracking</h2>
 
