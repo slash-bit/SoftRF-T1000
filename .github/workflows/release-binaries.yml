@@ -34,6 +34,12 @@ jobs:
         run: |
           mkdir -p Binaries
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir Binaries --clobber
+          # SoftRF.ino.zip (apkUrl in version.json, used by older apps) is the 6.1.1
+          # DFU package: keep it in step with the release when the release has none
+          if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -qx 'SoftRF.ino.zip'; then
+            s140v6=$(find Binaries -maxdepth 1 -iname 'SoftRF-nrf52-s140v6.zip' | head -n 1)
+            if [ -n "$s140v6" ]; then cp "$s140v6" Binaries/SoftRF.ino.zip; echo "SoftRF.ino.zip = $s140v6"; fi
+          fi
           ls -l Binaries
 
       # version.json: same format the SkySignal app reads for firmware updates.
