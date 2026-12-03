@@ -21,3 +21,22 @@ This project extends Moshe Braner's fork of [SoftRF](https://github.com/moshe-br
 - **SenseCap T1000E Card
 <img width="391" height="317" alt="SenseCap_T1000E" src="https://github.com/user-attachments/assets/3e919131-ca08-4444-bbb6-4e658738db44" />
 
+## Publishing a release
+
+Releases are tagged `VB<major>-<number>`, for example `VB09-01` (version code 901). Attach these assets, built from the same source:
+
+| Asset | SoftDevice | Used by |
+|---|---|---|
+| `SoftRF-nRF52-s140v7.uf2` | S140 7.3.0 | Manual USB copy |
+| `SoftRF-nRF52-s140v7.zip` | S140 7.3.0 | [Web flasher](https://skysignals.app/mysoftrf/flasher.html), update page and Bluetooth (OTA) updates |
+| `SoftRF-nRF52-s140v6.uf2` | S140 6.1.1 | Manual USB copy |
+| `SoftRF-nRF52-s140v6.zip` | S140 6.1.1 | Web flasher and update page |
+| `SoftRF.ino.zip` | S140 6.1.1 | Same file as `SoftRF-nRF52-s140v6.zip`, kept for older Configurator and SkySignal versions |
+
+One build per SoftDevice runs on all supported nRF52 boards (T1000-E, MeshTracker X1, T-Echo, ThinkNode M3). The `.zip` files are the DFU packages from PlatformIO, not zipped UF2s.
+
+```
+gh release create VB09-01 --title VB09-01 --notes-file notes.md   SoftRF-nRF52-s140v7.uf2 SoftRF-nRF52-s140v7.zip   SoftRF-nRF52-s140v6.uf2 SoftRF-nRF52-s140v6.zip SoftRF.ino.zip
+```
+
+Publishing the release runs `.github/workflows/release-binaries.yml`, which copies the assets into `Binaries/` and updates `Binaries/version.json`. Check that the run succeeded and that a new commit appeared on `main`.

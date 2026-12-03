@@ -1,4 +1,9 @@
-If you have brand new SenseCap T1000E which never had SoftRF running before, follow this insructons to prepare it for SoftRF
-https://slash-bit.github.io/SoftRF-PG/
-If you had other versions of SoftRF before, please remove the settings.txt(json) file from flash.
-After firmware installed it will create a new settings file.
+The latest firmware is in this folder. Choose the file for your board's SoftDevice:
+
+- `SoftRF-nRF52-s140v7.uf2`: SoftDevice S140 7.3.0
+- `SoftRF-nRF52-s140v6.uf2`: SoftDevice S140 6.1.1
+
+The SoftDevice version is shown in `INFO_UF2.TXT` on the board's USB drive.
+
+Setting up a new SenseCAP T1000-E or MeshTracker X1? Follow the Getting Started guide, which uses the web flasher:
+https://slash-bit.github.io/SoftRF-T1000/getting-started.html
