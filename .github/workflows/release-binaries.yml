@@ -42,29 +42,31 @@ jobs:
           fi
           ls -l Binaries
 
-      # version.json: same format the SkySignal app reads for firmware updates.
-      # Tag VB008-z12 -> versionName "SoftRF-VB008-z12", versionCode 812;
-      # tag VB09-01 -> "SoftRF-VB09-01", 901
-      # (major*100 + subversion number, matches 8.0.12 reported by the device).
-      # Notes = the bold headings of the release notes, joined with "; ".
-      - name: Update Binaries/version.json
+      # Catalog.json (contracts/release-catalog.json in SRD860-SkySignals-ecosystem): the one
+      # source of release facts for every app, with sha256 for each file. Written by
+      # .github/scripts/gen_catalog.py, a byte-identical copy of the ecosystem script.
+      - name: Write Binaries/Catalog.json
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name || inputs.tag }}
         run: |
-          if [[ ! "$TAG" =~ ^VB0*([0-9]+)-[a-z]*([0-9]+)$ ]]; then
-            echo "Tag $TAG is not in VBnn-NN or VBnnn-xNN form, version.json left unchanged"
-            exit 0
-          fi
-          major=${BASH_REMATCH[1]}
-          sub=${BASH_REMATCH[2]}
-          code=$(( major * 100 + 10#$sub ))
-          body=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json body --jq .body)
-          notes=$(printf '%s\n' "$body" | grep -oP '^\s*-\s*\*\*\K[^*]+(?=\*\*)' | sed 's/[:.]\s*$//' | paste -sd ';' | sed 's/;/; /g')
-          [ -z "$notes" ] && notes="$TAG"
-          url="https://github.com/$GITHUB_REPOSITORY/raw/main/Binaries/SoftRF.ino.zip"
-          jq -n --argjson code "$code" --arg name "SoftRF-$TAG" --arg url "$url" --arg notes "$notes" \
-            '{versionCode: $code, versionName: $name, apkUrl: $url, notes: $notes}' > Binaries/version.json
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json body --jq .body > "$RUNNER_TEMP/body.md"
+          published=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json publishedAt --jq .publishedAt)
+          python3 .github/scripts/gen_catalog.py Binaries --tag "$TAG" --published "$published" \
+            --body-file "$RUNNER_TEMP/body.md" --out Binaries/Catalog.json
+          cat Binaries/Catalog.json
+
+      # version.json: legacy, frozen format for SkySignals Android before 2.0.3. Keep writing it
+      # until those versions are gone (release-catalog.json x-legacy-v0). Built from Catalog.json:
+      # versionCode major*100+n (VB09-02 -> 902), notes = the catalog headlines joined with "; ".
+      - name: Update Binaries/version.json
+        env:
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          jq --arg url "https://github.com/$GITHUB_REPOSITORY/raw/main/Binaries/SoftRF.ino.zip" --arg tag "$TAG" \
+            '{versionCode: .release.versionCode, versionName: .release.name, apkUrl: $url,
+              notes: (.release.notes | join("; ") | if . == "" then $tag else . end)}' \
+            Binaries/Catalog.json > Binaries/version.json
           cat Binaries/version.json
 
       - name: Commit and push
