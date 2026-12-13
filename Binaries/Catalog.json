@@ -1,19 +1,19 @@
 {
   "catalogVersion": 1,
-  "generatedAt": "2026-12-13T13:09:14Z",
+  "generatedAt": "2026-12-13T13:47:33Z",
   "release": {
-    "tag": "VB09-01",
-    "version": "9.0.1",
-    "versionCode": 901,
-    "name": "SoftRF-VB09-01",
+    "tag": "VB09-02",
+    "version": "9.0.2",
+    "versionCode": 902,
+    "name": "SoftRF-VB09-02",
     "notes": [
-      "New board: Meshtracker X1",
-      "ADS-B receive",
-      "SPA06 barometer"
+      "Slot timing on air is now accurate to a few milliseconds",
+      "Restarts are much faster, and the GPS fix comes back in seconds",
+      "Clearer LEDs and button feedback, and the button is safer in flight"
     ],
-    "page": "https://github.com/slash-bit/SoftRF-T1000/releases/tag/VB09-01",
-    "publishedAt": "2026-12-03T12:31:10Z",
-    "body": "### New\n- **New board: Meshtracker X1** is now supported.\n- **ADS-B receive** has been added for the Meshtracker X1.\n- **SPA06 barometer** is now supported, with altitude and vario output as LK8EX1 sentences.\n\n### Improvements\n- The radio driver now uses **RadioLib 7.7**.\n- Switching between protocols is faster, now as little as **1.9 ms**.\n\n### Bug fixes\n- Meshtracker X1: the GNSS no longer stops sending data after a warm reboot (#4).\n"
+    "page": "https://github.com/slash-bit/SoftRF-T1000/releases/tag/VB09-02",
+    "publishedAt": "2026-12-13T13:47:22Z",
+    "body": "## Highlights in VB09-02\n\n- **Slot timing on air is now accurate to a few milliseconds.** The X1 now uses the GPS PPS pulse, and the T1000-E's timing from NMEA is corrected for the satellite count. FLARM, ADS-L and FANET transmissions land inside their slots, and the X1 receives more ADS-L traffic.\n- **Restarts are much faster, and the GPS fix comes back in seconds.** Saving settings or restarting no longer waits 12 s for the watchdog, and the GPS keeps running through the restart, so it doesn't start over.\n- **Clearer LEDs and button feedback, and the button is safer in flight.**\n"
   },
   "baseUrl": "https://raw.githubusercontent.com/slash-bit/SoftRF-T1000/main/Binaries/",
   "packages": [
@@ -33,13 +33,13 @@
       "formats": {
         "zip": {
           "file": "SoftRF-nrf52-s140v6.zip",
-          "size": 680276,
-          "sha256": "6aa66acf347214784e6a1136727a0f55558a2e7a7f3e93d351d84eddf8d0f7cd"
+          "size": 684659,
+          "sha256": "0d031b739b5deb08abe5c3027a5812308e9600c84085345df2c198790a6e1cf1"
         },
         "uf2": {
           "file": "SoftRF-nrf52-s140v6.uf2",
-          "size": 1359360,
-          "sha256": "da553269ceb3d890a5a62217a24036c8580e049ca6a6f466be39a40e1981f72e"
+          "size": 1368064,
+          "sha256": "a7cfece5c15c4a2ff2e15c3744cba9189b8cda93076d607d62cc24da594c59bf"
         }
       }
     },
@@ -58,13 +58,13 @@
       "formats": {
         "zip": {
           "file": "SoftRF-nrf52-s140v7.zip",
-          "size": 680275,
-          "sha256": "d0a9b5039b9252ae38b98a23c89fcbfee12369b67f28f10ee784487b0012f68d"
+          "size": 684660,
+          "sha256": "72af8b113248d5cf70cc19949264cd7d7a7d49b213e294483e4c1fc530aa2db7"
         },
         "uf2": {
           "file": "SoftRF-nrf52-s140v7.uf2",
-          "size": 1359360,
-          "sha256": "2cb5d7c763bfe9e5576bb4ccf247fbaa0143cf0dc3a9c4f3129e18bffd7af0e0"
+          "size": 1368064,
+          "sha256": "1258869bd6a0cd865de1c1cfaa5177f3b0abf6232918f47b983c9b992e82f819"
         }
       }
     }

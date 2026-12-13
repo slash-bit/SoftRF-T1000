@@ -1,6 +1,6 @@
 {
-  "versionCode": 901,
-  "versionName": "SoftRF-VB09-01",
+  "versionCode": 902,
+  "versionName": "SoftRF-VB09-02",
   "apkUrl": "https://github.com/slash-bit/SoftRF-T1000/raw/main/Binaries/SoftRF.ino.zip",
-  "notes": "New board: Meshtracker X1; ADS-B receive; SPA06 barometer"
+  "notes": "Slot timing on air is now accurate to a few milliseconds; Restarts are much faster, and the GPS fix comes back in seconds; Clearer LEDs and button feedback, and the button is safer in flight"
 }
