@@ -1,6 +1,6 @@
 {
   "catalogVersion": 1,
-  "generatedAt": "2026-12-13T13:47:44Z",
+  "generatedAt": "2026-12-14T13:01:15Z",
   "release": {
     "tag": "VB09-02",
     "version": "9.0.2",
@@ -33,13 +33,13 @@
       "formats": {
         "zip": {
           "file": "SoftRF-nrf52-s140v6.zip",
-          "size": 684659,
-          "sha256": "0d031b739b5deb08abe5c3027a5812308e9600c84085345df2c198790a6e1cf1"
+          "size": 684644,
+          "sha256": "d070c1037493bce71befef411ca9f3402d7e651f0f79ef8d6b0c4dc2ac47b2d8"
         },
         "uf2": {
           "file": "SoftRF-nrf52-s140v6.uf2",
           "size": 1368064,
-          "sha256": "a7cfece5c15c4a2ff2e15c3744cba9189b8cda93076d607d62cc24da594c59bf"
+          "sha256": "502ba663cd6d0067895fa093b55a5cd8db0057bfe8b614b55bfad3b584703768"
         }
       }
     },
@@ -58,13 +58,13 @@
       "formats": {
         "zip": {
           "file": "SoftRF-nrf52-s140v7.zip",
-          "size": 684660,
-          "sha256": "72af8b113248d5cf70cc19949264cd7d7a7d49b213e294483e4c1fc530aa2db7"
+          "size": 684644,
+          "sha256": "3898ce0c883a7b035a6ba8b8bfdad5e7c8d6c64e66cbc1cc9f634cb56b1e3fa3"
         },
         "uf2": {
           "file": "SoftRF-nrf52-s140v7.uf2",
           "size": 1368064,
-          "sha256": "1258869bd6a0cd865de1c1cfaa5177f3b0abf6232918f47b983c9b992e82f819"
+          "sha256": "3371ea428ce9464a68c05b7ca00ea3cb7de40ab184d1c2413764bc3b85918ee6"
         }
       }
     }
