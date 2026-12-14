@@ -1,8 +1,9 @@
 # SoftRF T1000E Dual Protocol (FLARM + FANET) Implementation
 
-![SoftRF](https://img.shields.io/badge/SoftRF-MB177-blue)
-![Status](https://img.shields.io/badge/Status-Development-orange)
+![SoftRF](https://img.shields.io/badge/SoftRF-VB09-blue)
+![Status](https://img.shields.io/badge/Status-Production-green)
 ![License](https://img.shields.io/badge/License-GPL--3.0-green)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-buy%20me%20a%20coffee-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/vladbelayev)
 
 A dual-protocol aircraft detection and traffic awareness system for pilots using **Seeed T1000E** hardware with **LR1110 radio chip**. Simultaneously supports **FLARM (Legacy)** and **FANET** protocols with GPS PPS-synchronized time-slicing.
 

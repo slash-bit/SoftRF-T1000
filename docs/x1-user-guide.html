@@ -20,6 +20,7 @@
       <a href="about.html">About SoftRF</a>
       <a href="getting-started.html">Getting Started</a>
       <a href="user-guide.html">T1000E Card User Guide</a>
+      <a href="x1-user-guide.html" class="active">X1 User Guide</a>
       <a href="under-the-hood.html">Under the Hood</a>
       <a href="configurator.html">Configurator</a>
       <a href="alarm-viewer.html">Alarm Viewer</a>
@@ -29,17 +30,175 @@
 </header>
 
 <div class="page-layout">
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-title">On this page</div>
+      <nav class="sidebar-nav">
+        <a href="#about-x1">The X1 and SoftRF</a>
+        <a href="#aircraft-id">Your Aircraft ID</a>
+        <a href="#power-on">Power On</a>
+        <a href="#power-off">Power Off</a>
+        <a href="#button">Button</a>
+        <a href="#led-signals">LED Signals</a>
+        <a href="#beeps">Start-up Beeps</a>
+        <a href="#volume" class="indent">Buzzer Volume</a>
+        <a href="#pressure-sensor">Pressure Sensor</a>
+        <a href="#settings">Changing Settings</a>
+        <a href="#firmware-update">Updating Firmware</a>
+        <a href="#fw-update-app" class="indent">From the SkySignals App</a>
+        <a href="#fw-update-page" class="indent">From the Update Page</a>
+        <a href="#fw-update-manual" class="indent">Manual USB Update</a>
+        <a href="#shared">Same as on the T1000-E</a>
+        <a href="faq.html">Troubleshooting / FAQ &rarr;</a>
+      </nav>
+    </div>
+  </aside>
+
   <main class="main-content">
     <div class="content-card">
 
       <h1>MeshTracker X1 User Guide</h1>
+      <p>This guide is for the Seeed SenseCAP MeshTracker X1 with SoftRF <strong>VB09-02</strong> or later. To install SoftRF on a new X1, follow <a href="getting-started.html">Getting Started</a> first.</p>
 
       <div class="info-box">
-        <strong>Coming soon</strong>
-        This guide is being written.
+        <strong>This guide is new</strong>
+        It covers what is different on the X1. Features that work the same as on the T1000-E link to the <a href="user-guide.html">T1000E Card User Guide</a>.
       </div>
 
-      <p>To install SoftRF on a MeshTracker X1, follow <a href="getting-started.html">Getting Started</a>. To change its settings, use the <a href="configurator.html">Configurator</a>.</p>
+      <h2 id="about-x1">The X1 and SoftRF</h2>
+      <p>The X1 runs the same SoftRF as the T1000-E card, with the same radio protocols, collision alarms, FANET features and settings. It differs in a few ways:</p>
+      <ul>
+        <li><strong>More precise radio timing.</strong> The X1 takes its time from the GPS pulse-per-second signal, so its clock is within about 1&nbsp;ms of UTC. FLARM, ADS-L and FANET transmissions land well inside their time slots, and the X1 receives other aircraft reliably. (The T1000-E has no such pulse and manages about &plusmn;8&nbsp;ms.)</li>
+        <li><strong>A pressure sensor</strong> for barometric altitude. See <a href="#pressure-sensor">Pressure Sensor</a>.</li>
+        <li><strong>A colour LED</strong> with red, green and blue, so the X1 can show more states. See <a href="#led-signals">LED Signals</a>.</li>
+        <li><strong>The button doesn't change the volume.</strong> Set the volume in the Configurator or the app instead. See <a href="#volume">Buzzer Volume</a>.</li>
+      </ul>
+
+      <h2 id="aircraft-id">Your Aircraft ID</h2>
+      <p>SoftRF gives the X1 an aircraft ID starting with <strong>88</strong>, for example <code>880B23</code>. You find it in the Bluetooth name of the X1 (<code>SoftRF-<em>xxxxxx</em>-LE</code>) and on the <strong>Status</strong> page of the <a href="configurator.html">Configurator</a>.</p>
+      <p>Register it with <a href="https://ddb.glidernet.org/">OGN DDB</a> (device type <strong>FLARM</strong>) and <a href="https://puretrack.io/">Puretrack</a>, so you show up on tracking maps by name. See <a href="user-guide.html#registration">Registering Your ID</a>.</p>
+
+      <h2 id="power-on">Power On</h2>
+      <p>Press the button briefly. You hear two rising beeps at once and the LED sweeps through its colours (green, yellow, red, magenta, blue, cyan, white), so you know the press worked. The X1 then starts up:</p>
+      <ol>
+        <li>The <a href="#beeps">battery beeps</a> tell you the charge level.</li>
+        <li>The <a href="#beeps">radio mode beeps</a> tell you which protocol is running.</li>
+        <li>While the X1 searches for satellites, the LED flashes orange, 0.2&nbsp;s every second.</li>
+        <li>When it has a GPS fix, the LED turns <strong>steady green</strong>: all good, and not airborne.</li>
+      </ol>
+      <p>For the first 2 minutes, a short blue blink every 10&nbsp;seconds means no app is connected over Bluetooth yet.</p>
+      <p>The battery and radio mode beeps play only when you switch the X1 on with the button. After a restart (for example after saving settings) they are skipped, and the X1 is back on air in about 12&nbsp;seconds with its GPS fix. With the volume set to OFF, they don't play at all.</p>
+
+      <h2 id="power-off">Power Off</h2>
+      <p><strong>On the ground:</strong> hold the button for 2&nbsp;seconds. The LED turns steady red and you hear three falling beeps: let go. The X1 switches off with three red flashes.</p>
+      <p><strong>In flight:</strong> you have to hold the button for <strong>10&nbsp;seconds</strong>, so a harness strap pressing on the button can't switch the X1 off. If you let go earlier, it stays on.</p>
+      <p>The power-on and power-off sounds play even when the volume is OFF, because they answer your button press.</p>
+
+      <h2 id="button">Button</h2>
+      <table>
+        <thead><tr><th>You do</th><th>The X1 does</th></tr></thead>
+        <tbody>
+          <tr><td>Press while off</td><td>Switches on: two rising beeps and the colour sweep</td></tr>
+          <tr><td>Press while on</td><td>A short tick, so you know the press registered. No tick in flight, or while an alarm is beeping</td></tr>
+          <tr><td>Double-click</td><td>Starts the SOS countdown, or cancels it, if SOS is enabled. See <a href="user-guide.html#fanet-sos">SOS &mdash; Pilot in Distress</a></td></tr>
+          <tr><td>Hold 2&nbsp;s (on the ground)</td><td>Steady red and three falling beeps, then it switches off</td></tr>
+          <tr><td>Hold 10&nbsp;s (in flight)</td><td>The same, but only after 10&nbsp;s</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="led-signals">LED Signals</h2>
+      <p><strong>While running:</strong></p>
+      <table>
+        <thead><tr><th>LED</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>Steady green</td><td>GPS fix, all good</td></tr>
+          <tr><td>Green fading to orange and back</td><td>GPS fix, battery charging on USB</td></tr>
+          <tr><td>Steady green on USB</td><td>GPS fix, battery full</td></tr>
+          <tr><td>Orange flash, 0.2&nbsp;s every second</td><td>Searching for satellites</td></tr>
+          <tr><td>Blue blink every 10&nbsp;s</td><td>No Bluetooth connection (first 2 minutes only)</td></tr>
+          <tr><td>Green, dark for 0.1&nbsp;s about every 2&nbsp;s</td><td>Airborne</td></tr>
+          <tr><td>Red flash, 0.2&nbsp;s every second</td><td>Airborne, GPS fix lost</td></tr>
+          <tr><td>Green 1.5&nbsp;s, red 0.5&nbsp;s</td><td>Low battery</td></tr>
+          <tr><td>Red blink, faster and faster, with beeps</td><td>SOS countdown (double-click again to cancel)</td></tr>
+          <tr><td>Red and green alternating</td><td>SOS distress being sent</td></tr>
+          <tr><td>Red with the alarm beeps</td><td>Traffic alarm</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Switched off, on USB power:</strong> a slow orange fade with a short pause means charging; steady green means the battery is full.</p>
+      <p><strong>In update mode</strong> (while installing firmware) the LED stays dark. This is normal.</p>
+
+      <h2 id="beeps">Start-up Beeps</h2>
+      <p>When you switch the X1 on with the button, short beeps tell you the battery charge:</p>
+      <table>
+        <thead><tr><th>Beeps</th><th>Battery Level</th></tr></thead>
+        <tbody>
+          <tr><td><strong>5x Beep</strong></td><td>95% or more</td></tr>
+          <tr><td><strong>4x Beep</strong></td><td>75% or more</td></tr>
+          <tr><td><strong>3x Beep</strong></td><td>55% or more</td></tr>
+          <tr><td><strong>2x Beep</strong></td><td>35% or more</td></tr>
+          <tr><td><strong>1x Beep</strong></td><td>15% or more</td></tr>
+          <tr><td><strong>One long, low beep</strong></td><td>Less than 15%: charge it before you fly</td></tr>
+        </tbody>
+      </table>
+      <p>Then the radio mode beeps tell you the main protocol:</p>
+      <table>
+        <thead><tr><th>Sound</th><th>Protocol</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Two long tones</strong></td><td>FLARM (<code>LATEST</code>)</td></tr>
+          <tr><td><strong>Two short tones</strong></td><td>FANET</td></tr>
+          <tr><td><strong>Three short tones</strong></td><td>ADS-L</td></tr>
+          <tr><td><strong>One long tone</strong></td><td>PilotAware</td></tr>
+        </tbody>
+      </table>
+      <p>Which protocols to choose is explained in the T1000-E guide: <a href="user-guide.html#protocol-choice">Which Protocols Should I Choose?</a></p>
+
+      <h3 id="volume">Buzzer Volume</h3>
+      <p>On the X1 a single click doesn't change the volume. Set <strong>Volume</strong> (<code>FULL</code>, <code>LOW</code> or <code>OFF</code>) in the <a href="configurator.html">Configurator</a> or the SkySignals app, and save. The X1 restarts with the new setting in about 12&nbsp;seconds.</p>
+
+      <h2 id="pressure-sensor">Pressure Sensor</h2>
+      <p>The X1 has a pressure sensor, which the T1000-E lacks. SoftRF uses it in two ways:</p>
+      <ul>
+        <li><strong>Flight logs</strong> record pressure altitude next to GPS altitude, as IGC files from a vario do. See <a href="user-guide.html#flight-logging">Flight Logging</a>.</li>
+        <li><strong>Flight apps</strong> that read the <code>LK8EX1</code> sentence get pressure altitude and climb rate from it. On the T1000-E this sentence has no pressure and some apps have to ignore it. On the X1 you can leave it on.</li>
+      </ul>
+
+      <h2 id="settings">Changing Settings</h2>
+      <p>Change settings with the <a href="configurator.html">Configurator</a> over Bluetooth or USB, or in the SkySignals app. You can also edit <code>settings.json</code> on the <strong>SoftRF</strong> drive that appears when the X1 is connected to a computer. All settings are explained in the <a href="user-guide.html#settings-reference">All Settings Reference</a>.</p>
+
+      <h2 id="firmware-update">Updating Firmware</h2>
+      <p>Each SoftRF release comes in two versions, one for each SoftDevice (the Bluetooth software underneath SoftRF). A new X1, and one set up with the flasher's <em>Upgrade</em> option, has <strong>7.3.0</strong>. One set up with <em>Downgrade</em> has <strong>6.1.1</strong>. Both support updates over Bluetooth on the X1. The app and the update page pick the right version for you.</p>
+
+      <h3 id="fw-update-app">From the SkySignals App</h3>
+      <p>When the <a href="https://skysignals.app/">SkySignals</a> app (Android 2.0.3 or later) is connected to the X1 and a newer SoftRF is out, it offers the update. Accept it, and the app installs it over Bluetooth. Keep the phone close to the X1 until it finishes.</p>
+
+      <h3 id="fw-update-page">From the Update Page</h3>
+      <p>In the <a href="configurator.html">Configurator</a>, the <strong>Status</strong> page shows when a newer version is out. Press <strong>Update Firmware</strong> to open the <a href="https://skysignals.app/mysoftrf/update.html">update page</a>, and choose:</p>
+      <ul>
+        <li><strong>USB cable</strong>, on a computer with Chrome, Edge or Opera: connect over USB, press <strong>Install</strong> and follow the page.</li>
+        <li><strong>Bluetooth</strong>, with Nordic's free <strong>nRF Device Firmware Update</strong> app: the page downloads the package and restarts the X1 in update mode. In the DFU app, pick the downloaded <code>.zip</code>, choose the X1 and tap <strong>Upload</strong>. With bootloader 2.6.0 the X1 is called <strong>MTX1_DFU</strong>; with bootloader 0.11.0 it's <strong>AdaDFU</strong>. The <a href="user-guide.html#fw-update-ota">T1000-E guide</a> shows these steps with screenshots.</li>
+      </ul>
+      <p>Your settings are kept. At the end the X1 restarts into the new SoftRF; if it stays dark, press the button to switch it on.</p>
+
+      <h3 id="fw-update-manual">Manual USB Update</h3>
+      <ol>
+        <li>Connect the X1 to your computer while it is on, and press <strong>Enter DFU</strong> on the Configurator's Status page. A drive named <strong>X1</strong> appears, and the LED goes dark.</li>
+        <li>Open <code>INFO_UF2.TXT</code> on that drive. The <strong>SoftDevice</strong> line tells you which file you need.</li>
+        <li>From <a href="https://github.com/slash-bit/SoftRF-T1000/releases/latest">the latest release</a>, download <code>SoftRF-nrf52-s140v7.uf2</code> for SoftDevice 7.3.0, or <code>SoftRF-nrf52-s140v6.uf2</code> for 6.1.1.</li>
+        <li>Drag the <code>.uf2</code> file onto the X1 drive and wait about 30 seconds for the copy and the restart.</li>
+      </ol>
+      <p>To leave update mode without installing anything, eject the X1 drive as you would a USB stick.</p>
+
+      <h2 id="shared">Same as on the T1000-E</h2>
+      <p>These work exactly as described in the T1000-E guide:</p>
+      <ul>
+        <li><a href="user-guide.html#radio-mode">Radio protocols</a> and <a href="user-guide.html#protocol-choice">which to choose</a></li>
+        <li><a href="user-guide.html#airborne">When airborne</a>: the X1 transmits from power-on; airborne only controls alarms and logging</li>
+        <li><a href="user-guide.html#collision-alarms">Collision alarms</a> and the paraglider alarm modes</li>
+        <li><a href="user-guide.html#flight-logging">Flight logging</a> and the <a href="alarm-viewer.html">Alarm Log Viewer</a></li>
+        <li><a href="user-guide.html#fanet">FANET features</a>: ground tracking, <a href="user-guide.html#fanet-sos">SOS</a>, FANET name, messages, relaying and weather stations</li>
+        <li><a href="user-guide.html#app-matrix">Compatible apps</a> and <a href="user-guide.html#app-tips">app tips</a></li>
+        <li><a href="user-guide.html#settings-file">Settings file</a> and the <a href="user-guide.html#settings-reference">settings reference</a></li>
+      </ul>
 
     </div>
   </main>

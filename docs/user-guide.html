@@ -44,6 +44,7 @@
       <a href="about.html">About SoftRF</a>
       <a href="getting-started.html">Getting Started</a>
       <a href="user-guide.html" class="active">T1000E Card User Guide</a>
+      <a href="x1-user-guide.html">X1 User Guide</a>
       <a href="under-the-hood.html">Under the Hood</a>
       <a href="configurator.html">Configurator</a>
       <a href="alarm-viewer.html">Alarm Viewer</a>
@@ -59,6 +60,8 @@
       <nav class="sidebar-nav">
         <a href="#id-change">Your Aircraft ID (88xxxx)</a>
         <a href="#power-on">Power On</a>
+        <a href="#power-off">Power Off</a>
+        <a href="#led-signals">LED Signals</a>
         <a href="#battery-status">Battery Status</a>
         <a href="#radio-mode">Radio Mode</a>
         <a href="#protocol-choice" class="indent">Which Protocols to Choose</a>
@@ -69,9 +72,10 @@
         <a href="#collision-alarms">Collision Alarms</a>
         <a href="#flight-logging">Flight Logging</a>
         <a href="#firmware-update">Updating Firmware</a>
-        <a href="#fw-update-configurator" class="indent">Update Prompt in Configurator</a>
-        <a href="#fw-update-usb" class="indent">Method 1: USB Cable</a>
-        <a href="#fw-update-ota" class="indent">Method 2: OTA (Bluetooth)</a>
+        <a href="#fw-update-app" class="indent">From the SkySignals App</a>
+        <a href="#fw-update-configurator" class="indent">From the Configurator</a>
+        <a href="#fw-update-usb" class="indent">Update Page: USB Cable</a>
+        <a href="#fw-update-ota" class="indent">Update Page: Bluetooth</a>
         <a href="#fw-update-manual" class="indent">Manual USB Update</a>
         <a href="#fanet">FANET Features</a>
         <a href="#fanet-tracking" class="indent">Ground vs Flight Tracking</a>
@@ -95,7 +99,12 @@
     <div class="content-card">
 
       <h1>SenseCap T1000E Card User Guide</h1>
-      <p>This guide is for the SenseCAP T1000-E. For the MeshTracker X1, see the <a href="x1-user-guide.html">MeshTracker X1 User Guide</a>.</p>
+      <p>This guide is for the SenseCAP T1000-E with SoftRF <strong>VB09-02</strong> or later. For the MeshTracker X1, see the <a href="x1-user-guide.html">MeshTracker X1 User Guide</a>.</p>
+
+      <div class="info-box">
+        <strong>New in VB09-02</strong>
+        The LED colours and button sounds have changed (see <a href="#led-signals">LED Signals</a>), and switching off in flight now needs a 10&nbsp;s hold (see <a href="#power-off">Power Off</a>). Restarts after saving settings are much faster, and the GPS keeps its fix through them. Full details are in the <a href="https://github.com/slash-bit/SoftRF-T1000/releases/tag/VB09-02">release notes</a>.
+      </div>
 
       <div class="info-box important" id="id-change">
         <h3>Your aircraft ID is now 88xxxx &mdash; register it again</h3>
@@ -111,16 +120,45 @@
       </div>
 
       <h2 id="power-on">Power On</h2>
-      <p>Power on by short press on the button. Shortly, the LED will go solid green, indicating that the battery power is good and the device is <strong>NOT airborne</strong>.</p>
+      <p>Press the button briefly. You hear two rising beeps at once and the LED flashes green, so you know the press worked. The card then starts up:</p>
+      <ol>
+        <li>The <a href="#battery-status">battery beeps</a> tell you the charge level.</li>
+        <li>The <a href="#radio-mode">radio mode beeps</a> tell you which protocol is running.</li>
+        <li>While the card searches for satellites, the LED flashes orange, 0.2&nbsp;s every second.</li>
+        <li>When it has a GPS fix, the LED turns <strong>steady green</strong>: all good, and not airborne.</li>
+      </ol>
+      <p>The battery and radio mode beeps play only when you switch the card on with the button. After a restart (for example after saving settings) they are skipped, and the card is back on air in about 12&nbsp;seconds. With the volume set to OFF, they don't play at all.</p>
+
+      <h2 id="power-off">Power Off</h2>
+      <p><strong>On the ground:</strong> hold the button for 2&nbsp;seconds. The LED turns steady red and you hear three falling beeps: let go. The card switches off with three red flashes.</p>
+      <p><strong>In flight:</strong> you have to hold the button for <strong>10&nbsp;seconds</strong>, so a harness strap pressing on the button can't switch the card off. If you let go earlier, it stays on.</p>
+      <p>The power-on and power-off sounds play even when the volume is OFF, because they answer your button press.</p>
+
+      <h2 id="led-signals">LED Signals</h2>
+      <p><strong>While running:</strong></p>
+      <table>
+        <thead><tr><th>LED</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>Steady green</td><td>GPS fix, all good</td></tr>
+          <tr><td>Green fading to orange and back</td><td>GPS fix, battery charging on USB</td></tr>
+          <tr><td>Steady green on USB</td><td>GPS fix, battery full</td></tr>
+          <tr><td>Orange flash, 0.2&nbsp;s every second</td><td>Searching for satellites</td></tr>
+          <tr><td>Green, dark for 0.1&nbsp;s about every 2&nbsp;s</td><td>Airborne</td></tr>
+          <tr><td>Red flash, 0.2&nbsp;s every second</td><td>Airborne, GPS fix lost</td></tr>
+          <tr><td>Green 1.5&nbsp;s, red 0.5&nbsp;s</td><td>Low battery</td></tr>
+          <tr><td>Red blink, faster and faster, with beeps</td><td>SOS countdown (double-click again to cancel)</td></tr>
+          <tr><td>Red and green alternating</td><td>SOS distress being sent</td></tr>
+          <tr><td>Red with the alarm beeps</td><td>Traffic alarm</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Switched off, on USB power:</strong> a slow orange fade with a short pause means charging; steady green means the battery is full.</p>
       <div class="info-box tip">
-        <strong>Tip!</strong>
-        On some newer models of T1000E the LED will start blinking orange, indicating it is acquiring a GPS fix.
+        <strong>Older cards with only a green LED</strong>
+        Some early T1000-E cards have no red LED. Every status still shows in green, and you tell them apart by the timing. The SOS countdown and the traffic alarm show in red only, so on these cards you only hear their beeps.
       </div>
-      <p>Straight after that you hear the battery beeps, then the radio mode beeps (see below), and finally the GPS fix acquired tune, which may come slightly later.</p>
-      <p>The LED will turn solid green after the GPS position is acquired.</p>
 
       <h2 id="battery-status">Battery Charge Status</h2>
-      <p>After switching the device on, the battery charge status is indicated by a sequence of short beeps:</p>
+      <p>When you switch the card on with the button, short beeps tell you the battery charge:</p>
       <table>
         <thead><tr><th>Beeps</th><th>Battery Level</th></tr></thead>
         <tbody>
@@ -134,7 +172,7 @@
 
       <div class="info-box warning">
         <strong>Low Battery Warning</strong>
-        If the battery is less than 15% charged, you will hear a constant beep for one second after switching the device on. A LOW battery charge level is also indicated by a rapidly flashing LED.
+        If the battery is less than 15% charged, you hear one long, low beep instead. While the card runs on a low battery, the LED shows green for 1.5&nbsp;s, then red for 0.5&nbsp;s.
       </div>
 
       <h2 id="radio-mode">Radio Mode</h2>
@@ -174,7 +212,8 @@
       <p><strong>Flying abroad:</strong> set <code>band</code> to the region you are flying in, or to <code>AUTO</code> so the device picks it from the GPS position. For example, in Colombia and most of South America use the <code>US</code> band. Where there are few OGN ground stations, use <code>FANET</code>: the Skytraxx or Oudie of another pilot can forward your FANET position to OGN.</p>
 
       <h2 id="airborne">When Airborne</h2>
-      <p><strong>Slow Blink</strong> &mdash; The LED blinks slowly to indicate the device is in airborne mode.</p>
+      <p>In flight the LED is green, with a short dark moment (0.1&nbsp;s) about every 2&nbsp;seconds. If the GPS fix is lost, it flashes red instead.</p>
+      <p>In flight the button is safer: a press doesn't tick, and switching off needs a 10&nbsp;s hold (see <a href="#power-off">Power Off</a>).</p>
       <p>The device transmits your position from power-on, also on the ground. The airborne state only controls the collision alarms and flight logging.</p>
 
       <h2 id="mounting">Where to Carry the Card</h2>
@@ -189,14 +228,16 @@
 
    
       <h3 id="volume">Buzzer Sound Volume</h3>
-      <p><strong>Single-click</strong> the button to toggle between the buzzer volume levels: <strong>FULL &rarr; OFF</strong></p>
+      <p><strong>Single-click</strong> the button to step through the volume levels: <strong>OFF &rarr; FULL &rarr; LOW &rarr; OFF</strong>.</p>
       <table>
         <thead><tr><th>Volume</th><th>Sound Indicator</th></tr></thead>
         <tbody>
           <tr><td><strong>FULL</strong></td><td>Two rising tones</td></tr>
-          <tr><td><strong>OFF</strong></td><td>Two lowering tones</td></tr>
+          <tr><td><strong>LOW</strong></td><td>Two equal tones</td></tr>
+          <tr><td><strong>OFF</strong></td><td>Two falling tones</td></tr>
         </tbody>
       </table>
+      <p>Every press of the button also gives a short tick, so you know it registered. There is no tick in flight, or while an alarm is beeping.</p>
 
 
       <h2 id="changing-settings">Changing Settings on the Go</h2>
@@ -245,82 +286,56 @@
       <p>Alarm events can be logged separately by setting <code>"alarmlog": "YES"</code>. The resulting <code>alarmlog.txt</code> can be visualised using the <a href="alarm-viewer.html">Alarm Log Viewer</a> tool.</p>
 
       <h2 id="firmware-update">Updating Firmware</h2>
+      <p>Each SoftRF release comes in two versions, one for each SoftDevice (the Bluetooth software underneath SoftRF). Most cards have <strong>7.3.0</strong>, the layout they shipped with and the one the flasher's <em>Upgrade</em> option installs. Cards set up the classic SoftRF way have <strong>6.1.1</strong>. The app and the update page pick the right version for you. Only a manual update asks you to choose.</p>
 
-      <h3 id="fw-update-configurator">Update Prompt in the Configurator</h3>
-      <p>When you connect to your device with the <a href="configurator.html">SoftRF Configurator</a>, the <strong>Status</strong> page checks for a newer firmware version. If one is available, a <strong>Firmware Update Available</strong> card appears showing your current version, the latest version and its release notes.</p>
+      <h3 id="fw-update-app">From the SkySignals App</h3>
+      <p>When the <a href="https://skysignals.app/">SkySignals</a> app (Android 2.0.3 or later) is connected to the card and a newer SoftRF is out, it offers the update. Accept it, and the app installs it over Bluetooth. Keep the phone close to the card until it finishes.</p>
 
-      <img src="images/OTA_1_Configurator_update.jpeg" alt="Firmware update available card on the Configurator Status page" class="step-img phone">
+      <h3 id="fw-update-configurator">From the Configurator</h3>
+      <p>When you connect with the <a href="configurator.html">SoftRF Configurator</a>, the <strong>Status</strong> page checks for a newer version. If there is one, a <strong>Firmware Update Available</strong> card shows your version, the latest one and what's new. Press <strong>Update Firmware</strong> to open the <a href="https://skysignals.app/mysoftrf/update.html">update page</a>. It offers two ways to update.</p>
 
-      <p>You can update from a PC or Mac, or straight from an Android phone with a USB-C OTG adapter.</p>
-      <p>There are two ways to update:</p>
-      <ul>
-        <li><strong>Method 1 &mdash; USB cable:</strong> buttons <strong>1</strong> <em>Download .uf2</em> and <strong>2</strong> <em>Enter DFU Mode</em>.</li>
-        <li><strong>Method 2 &mdash; OTA over Bluetooth:</strong> button <strong>3</strong> <em>Upgrade via OTA (BLE)</em>. This button only appears when the Configurator is connected to the device via Bluetooth.</li>
-      </ul>
-
-      <h3 id="fw-update-usb">Method 1: Update via USB Cable</h3>
+      <h3 id="fw-update-usb">On the Update Page: USB Cable</h3>
+      <p>On a computer with Chrome, Edge or Opera:</p>
       <ol>
-        <li>Tap <strong>Download .uf2</strong> to download the correct firmware file for your device.</li>
-        <li>Tap <strong>Enter DFU Mode</strong>. The device disconnects and restarts into USB update (DFU) mode.</li>
-        <li>Plug the device into your PC/Mac or Android phone with a USB cable. A drive named <strong>T1000-E</strong> appears.</li>
-        <li>Continue from step 4 of the <a href="#fw-update-manual">USB update instructions below</a>.</li>
+        <li>Choose <strong>USB cable</strong>, plug the card in and press <strong>Connect over USB</strong>. Close the Configurator or any other app that is using the card first.</li>
+        <li>Press <strong>Install</strong> and follow the page. It picks the version for your card's SoftDevice and installs it over the cable. Your settings are kept.</li>
       </ol>
 
-      <h3 id="fw-update-ota">Method 2: Update via OTA (Bluetooth)</h3>
-      <p>No cable needed &mdash; the firmware is sent from your phone to the device over Bluetooth.</p>
-
-      <h4>Step 1: Start the OTA update</h4>
-      <p>On the update card, tap <strong>Upgrade via OTA (BLE)</strong> (button 3 in the screenshot above).</p>
-
-      <h4>Step 2: Check the prerequisites</h4>
-      <p>A window lists what must be in place before you continue:</p>
+      <h3 id="fw-update-ota">On the Update Page: Bluetooth (OTA)</h3>
+      <p>No cable is needed. Browsers can't send firmware over Bluetooth, so the transfer itself is done by Nordic's free <strong>nRF Device Firmware Update</strong> (DFU) app. You need:</p>
       <ul>
-        <li>A bootloader with Bluetooth updates: <strong>0.11 or later</strong>, or <strong>2.6.0</strong>. The flasher's <strong>Upgrade</strong> option installs 2.6.0. This is a one-time USB step &mdash; see <a href="getting-started.html">Getting Started</a>.</li>
-        <li>SoftRF firmware <strong>VB008-z5 or later</strong> already running on the device.</li>
-        <li>The <strong>nRF Device Firmware Update</strong> (DFU) app installed on your phone &mdash; use the <strong>Google Play</strong> or <strong>App Store</strong> buttons in the window.</li>
-      </ul>
-      <p>If all of these are met, tap <strong>Continue</strong>. The device disconnects and restarts into Bluetooth update mode.</p>
-
-      <img src="images/OTA_2_Prerequisites.jpeg" alt="OTA prerequisites window" class="step-img phone">
-
-      <h4>Step 3: Download the firmware</h4>
-      <p>The firmware package (<code>SoftRF.ino.zip</code>) is downloaded and you are asked how to open it.</p>
-      <ul>
-        <li><strong>iPhone:</strong> a share sheet opens. The best option is <strong>Chrome</strong> / <strong>Open in Chrome</strong>. When prompted, choose <strong>Save in Files</strong>, then open the downloaded file with <strong>Open in&hellip;</strong>.</li>
-        <li><strong>Android:</strong> tap the download notification to open the file.</li>
+        <li>A bootloader with Bluetooth updates: <strong>0.11 or later</strong>, or <strong>2.6.0</strong>. The flasher's <strong>Upgrade</strong> option installs 2.6.0. This is a one-time USB step; see <a href="getting-started.html">Getting Started</a>.</li>
+        <li>The DFU app on your phone, from <strong>Google Play</strong> or the <strong>App Store</strong>. The update page links to both.</li>
       </ul>
 
-      <img src="images/OTA_3_Download_firmware.jpeg" alt="Share sheet with Open in Chrome highlighted" class="step-img phone">
+      <h4>Step 1: Download the package</h4>
+      <p>Choose <strong>Bluetooth</strong>, press <strong>Connect over Bluetooth</strong> and pick your card. The page reads its SoftDevice and chooses the matching package. Press <strong>Download and restart in update mode</strong>. The <code>.zip</code> package is saved to your phone, and the card restarts and waits for the update.</p>
 
-      <h4>Step 4: Open the file with the DFU app</h4>
-      <p>From the list of apps, choose <strong>DFU</strong>.</p>
-
+      <h4>Step 2: Open the file with the DFU app</h4>
+      <p>Open the downloaded <code>.zip</code> and choose <strong>DFU</strong> from the list of apps. Or open the DFU app and pick the file under <strong>File</strong>.</p>
       <img src="images/OTA_4_Open_with_DFU.jpeg" alt="Open in menu with DFU app highlighted" class="step-img phone">
 
-      <h4>Step 5: Select the target device</h4>
-      <p>The DFU app opens with the firmware file already filled in under <strong>File</strong>. Under <strong>Device</strong>, tap <strong>Select</strong> and choose your device from the list of Bluetooth devices. With bootloader 2.6.0 it's called <strong>T1KE_DFU</strong>; with older bootloaders it's <strong>AdaDFU</strong>.</p>
-
+      <h4>Step 3: Select the card</h4>
+      <p>Under <strong>Device</strong>, tap <strong>Select</strong> and choose your card. With bootloader 2.6.0 it's called <strong>T1KE_DFU</strong>; with older bootloaders it's <strong>AdaDFU</strong>.</p>
       <img src="images/OTA_5_Select_target_AdaDFU.jpeg" alt="DFU app with firmware file and AdaDFU device selected, ready to upload" class="step-img phone">
 
-      <h4>Step 6: Install the firmware</h4>
-      <p>Tap <strong>Upload</strong> to start the installation. The progress bar moves until the update is complete &mdash; keep the phone close to the device and leave the app open.</p>
-
+      <h4>Step 4: Install</h4>
+      <p>Tap <strong>Upload</strong>. Keep the phone close to the card and leave the app open until the progress bar is complete.</p>
       <img src="images/OTA_6_Install_progress.jpeg" alt="DFU app uploading firmware to AdaDFU" class="step-img phone">
-
-      <p>At the end of the update the device shuts down. Press the Power button to start it again.</p>
+      <p>At the end of the update the card restarts into the new SoftRF. If it stays dark, press the button to switch it on.</p>
 
       <h3 id="fw-update-manual">Manual USB Update</h3>
       <ol>
-        <li>Download the latest <code>.uf2</code> firmware file from <a href="https://github.com/slash-bit/SoftRF-T1000/releases">the Releases page</a>.</li>
-        <li>Connect the T1000E Card to your PC/Mac via USB while powered on.</li>
-        <li>Hold the button and double-flick the magnetic connector &mdash; a drive named <strong>T1000-E</strong> appears. There will be three files on it.</li>
+        <li>Connect the card to your PC/Mac while it is on, and open its update drive. Either press <strong>Enter DFU</strong> on the Configurator's Status page, or hold the button and double-flick the magnetic connector. A drive named <strong>T1000-E</strong> appears.</li>
+        <li>Open <code>INFO_UF2.TXT</code> on that drive. The <strong>SoftDevice</strong> line tells you which file you need.</li>
+        <li>From <a href="https://github.com/slash-bit/SoftRF-T1000/releases/latest">the latest release</a>, download <code>SoftRF-nrf52-s140v7.uf2</code> for SoftDevice 7.3.0, or <code>SoftRF-nrf52-s140v6.uf2</code> for 6.1.1.</li>
         <li>Drag the <code>.uf2</code> file onto the T1000-E drive.</li>
-        <li>Wait approximately 30 seconds for the transfer and automatic reboot.</li>
-        <li>Press Power button momentarily to start the device.</li>
+        <li>Wait about 30 seconds for the copy and the automatic restart.</li>
+        <li>If the card stays dark, press the button briefly to switch it on.</li>
       </ol>
-            <div class="info-box warning">
+      <div class="info-box warning">
         <strong>Windows error</strong>
-        Sometimes the update and shutdown happen so quickly that Windows shows an error saying the file couldn't be copied. You can ignore this error. More update problems are covered in the <a href="faq.html">Troubleshooting / FAQ</a>.
+        Sometimes the update and restart happen so quickly that Windows shows an error saying the file couldn't be copied. You can ignore this error. More update problems are covered in the <a href="faq.html">Troubleshooting / FAQ</a>.
       </div>
 
       <h2 id="fanet">FANET Features</h2>
@@ -421,7 +436,7 @@
         <li><strong>SkySignals T1000 Companion App</strong></li>
         <li><strong>XC Guide</strong> app</li>
       </ul>
-      <p>Messages are limited to approximately 60&ndash;80 characters. They are broadcast to all nearby FANET devices within radio range (typically 5&ndash;15 km in open terrain).</p>
+      <p>A message can be up to 65 characters long (fewer if it uses accented letters or emoji). They are broadcast to all nearby FANET devices within radio range (typically 5&ndash;15 km in open terrain).</p>
       <p>A personal message sent to you is confirmed back to the sender (<em>"Message delivered"</em>) as soon as your device receives it, even when no app is connected. If the message was relayed, the confirmation and any reply are relayed back too (see <a href="#fanet-forwarding">Forwarding</a>).</p>
 
       <h3 id="fanet-forwarding">FANET Forwarding (Relay)</h3>
@@ -582,7 +597,7 @@
         <dd>If FlySkyHy keeps asking you to select the AirWhere device, turn off <strong>LK8EX1</strong> sentences: in the <a href="configurator.html">Configurator</a> open the <em>Advanced</em> page, untick LK8EX1, save and reboot the card. If you also use a vario, connect the vario first, then add the T1000E as a <em>Separate FLARM device</em>, and turn off <em>Use FLARM data</em> for the vario. To retry the connection, set the device to <em>None</em> and back to <em>AirWhere</em>. Note: FlySkyHy currently only shows other pilots with the Social extension enabled.</dd>
 
         <dt>SeeYou Navigator and LK8000 with a barometric vario</dt>
-        <dd>If your altitude freezes, turn off <strong>LK8EX1</strong> sentences as described above. The T1000E has no barometer and reports 99999 in this sentence, which some apps read as a real value. If the problem continues, turn off the GNSS (position) sentences as well, so that only the vario provides position and altitude.</dd>
+        <dd>If your altitude freezes, turn off <strong>LK8EX1</strong> sentences as described above. The T1000E has no barometer and reports 999999 for the pressure in this sentence, which some apps read as a real value. If the problem continues, turn off the GNSS (position) sentences as well, so that only the vario provides position and altitude.</dd>
 
         <dt>Using the card as your GPS</dt>
         <dd>The T1000E can provide the GPS position to your flight app. Turning off the phone's own GPS saves phone battery.</dd>
