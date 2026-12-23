@@ -1,19 +1,21 @@
 {
   "catalogVersion": 1,
-  "generatedAt": "2026-12-14T13:01:15Z",
+  "generatedAt": "2026-12-23T18:00:46Z",
   "release": {
-    "tag": "VB09-02",
-    "version": "9.0.2",
-    "versionCode": 902,
-    "name": "SoftRF-VB09-02",
+    "tag": "VB09-03",
+    "version": "9.0.3",
+    "versionCode": 903,
+    "name": "SoftRF-VB09-03",
     "notes": [
-      "Slot timing on air is now accurate to a few milliseconds",
-      "Restarts are much faster, and the GPS fix comes back in seconds",
-      "Clearer LEDs and button feedback, and the button is safer in flight"
+      "X1: ADS-B together with FLARM or ADS-L",
+      "X1: ADS-B receives about 6 times more aircraft messages",
+      "T1000-E with FANET as the main protocol no longer hangs at boot",
+      "FANET aircraft show in XCTrack and other NMEA apps from their first position",
+      "X1: battery percentage from a measured X1 curve"
     ],
-    "page": "https://github.com/slash-bit/SoftRF-T1000/releases/tag/VB09-02",
-    "publishedAt": "2026-12-13T13:47:22Z",
-    "body": "## Highlights in VB09-02\n\n- **Slot timing on air is now accurate to a few milliseconds.** The X1 now uses the GPS PPS pulse, and the T1000-E's timing from NMEA is corrected for the satellite count. FLARM, ADS-L and FANET transmissions land inside their slots, and the X1 receives more ADS-L traffic.\n- **Restarts are much faster, and the GPS fix comes back in seconds.** Saving settings or restarting no longer waits 12 s for the watchdog, and the GPS keeps running through the restart, so it doesn't start over.\n- **Clearer LEDs and button feedback, and the button is safer in flight.**\n"
+    "page": "https://github.com/slash-bit/SoftRF-T1000/releases/tag/VB09-03",
+    "publishedAt": "2026-12-23T18:00:16Z",
+    "body": "Changes since VB09-02. For the Seeed T1000-E and Mesh-Tracker X1 (nRF52840). Some changes apply to all nRF52 boards; they say so below.\n\n## Highlights\n\n- **X1: ADS-B together with FLARM or ADS-L.** The X1 can now receive ADS-B 1090 (airliners, GA with transponders) while it keeps sending and receiving FLARM or ADS-L. Before, ADS-B mode meant no FLARM and no ADS-L at all.\n- **X1: ADS-B receives about 6 times more aircraft messages**, and now also SkyEcho, TIS-B and ADS-R messages (DF18).\n- **T1000-E with FANET as the main protocol no longer hangs at boot.**\n- **FANET aircraft show in XCTrack and other NMEA apps from their first position**, not only once their name arrives.\n- **X1: battery percentage from a measured X1 curve**, and no more wake-up loop after a low-battery shutdown.\n\n## ADS-B on the X1 (#46)\n\n### ADS-B with FLARM or ADS-L: \"T+B\" and \"A+B\"\n\nSet **Protocol** to Latest (FLARM) or ADS-L and **Alt Protocol** to ADS-B (`altprotocol=3`).\n\n| Slot | What the X1 does |\n|---|---|\n| Slot 0 (0.4–0.8 s), every second | FLARM or ADS-L, receive and send, as without ADS-B |\n| Slot 1 (0.8–1.38 s), 3 seconds in 4 | listens to ADS-B on 1090 MHz, sends nothing |\n| Slot 1 in seconds 3, 7, 11 and 15 | FLARM or ADS-L, receive and send the slot-1 repeat |\n\n- **Visibility:** your own FLARM or ADS-L position goes out every second as before. Only the slot-1 FLARM repeat is sent less often, 1 second in 4.\n- **ADS-B coverage:** compared with ADS-B always on, two X1s side by side outdoors (2 × 30 min, roles swapped):\n  - the time-sliced unit decoded 0.43× the messages for 44 % of the listening time;\n  - it placed 92 of 98 aircraft within 27 km;\n  - the median gap between positions of an aircraft was 3–4 s, against 1.5 s.\n- **X1 only.** Other boards have no 1090 MHz receiver; on them Alt Protocol ADS-B is reset to none at boot.\n- **Unchanged:** ADS-B alone (Protocol ADS-B) still listens all the time.\n\n### Better ADS-B reception (all ADS-B modes)\n\n- **About 6× the messages.** The receiver's detection threshold is now −100 dBm (was −80). In a test it decoded about 6 times the error-free messages and 4 times the aircraft.\n- **SkyEcho, TIS-B and ADS-R messages (DF18) now get through.** The receiver used to pass only DF17 transponder messages. The new detector passes DF17 and DF18 equally well: 0.99× the DF17 messages of the old one, in a test with the two units swapped.\n- **No more false \"RF loopback\" messages.** Every received ADS-B message used to print \"RF loopback is detected\" and send a `$PSRFE` sentence when that output was on.\n\n## FANET\n\n- **T1000-E with FANET as the main protocol hung at boot** (#31). Fixed. VB09-02 stopped after `Initializing LoRa mode... failed`, with the green LED on and no battery beeps. Boards that start with FLARM and use FANET as the alternate protocol were not affected.\n- **FANET aircraft show from the first position** (#34, #35). NMEA apps such as XCTrack only showed a FANET aircraft once its name arrived, up to 2 minutes later, or never if it sends no name.\n  - `$FNNGB` now lists every FANET aircraft we receive. The name field shows its 6-digit ID until the name arrives.\n  - Our own name now goes out 2–3 s after the GPS fix (was 2 minutes), then every 2 minutes as before.\n- **Landed pilots and ground stations show altitude −1000 in `$FNNGB`** (#36, #37), as the FANET NMEA spec says. Ground tracking messages carry no altitude, and they used to show at the receiver's own altitude.\n\n## X1 power and battery\n\n- **No wake-up loop after a low-battery shutdown** (#8, #43). The battery protection reconnects the cell once it recovers to about 3.0 V, and the X1 used to boot fully each time: 11 boots in one night until USB power came back. It now checks the battery first and goes straight back to sleep. The button still wakes it.\n- **Battery percentage from an X1 curve** (#7). The X1 used the T1000-E's table. It now uses one measured on the X1 (1100 mAh, 4.30 V = 100 %, 3.20 V = 0 %), from two full runs of about 28.5 h each. The percentage is the share of run time left.\n\n## For developers and testers\n\n- **`$PSRFT,A,<thr>,<gain>,<boost>,<det>`** tunes the X1's ADS-B receiver in RAM, for tests. Documented in `tools/fwtest/SETTINGS.md`.\n- **ADS-B log lines** carry CA (DF17) or CF (DF18) for each message.\n- **The battery discharge-curve logger (`/batcurve.csv`) is removed.** `tools/batcurve` keeps the parser, the data and the fitted X1 table. The power on/off log (`/batterylog.txt`) stays.\n- **`tools/fwtest/matrix.py`:** a two-board test of every protocol and protocol pair (#32).\n- **`tools/sdr`:** measures FANET LoRa bursts over the full BW250 chirp, and no longer crashes when a capture has PPS markers (#45).\n- **Skills:**\n  - `adsb-antenna-pattern`: compares two units' ADS-B reception sector by sector;\n  - `srd860-protocols`: the ADS-B and release-test measurements.\n\n## Tests for this release\n\nOn the X1 (two units) and the T1000-E. Logs in `tools/fwtest/logs/`.\n\n- **Smoke test:** Latest, Latest + ADS-L reception, Latest + FANET, and T+B and A+B on the X1:\n  - every transmission was inside its slot, and every reception in its window;\n  - PPS was good on both X1s, with no errors;\n  - settings came back after the tests.\n- **SDR check of what goes on air:**\n  - X1 in T+B: 38 of 38 FLARM bursts in their slots;\n  - X1 in A+B: 30 of 30 ADS-L bursts;\n  - T1000-E in Latest: 60 of 60 FLARM bursts;\n  - carrier within 0.7 ppm.\n\n## Known limits\n\n- **T+B / A+B with FLARM + ADS-L reception on** (`flr_adsl=1`): in seconds 3/7/11/15, slot 1 receives only the main protocol, not both (#47). Our own ADS-L doesn't use slot 1, so for now this matters little.\n- **ADS-B indoors:** reception roughly halves. A second unit close by, or the edge of the case facing the traffic, costs about 30 % in that direction.\n- **Configurator:** the web Configurator doesn't offer Alt Protocol ADS-B yet (SoftRF-Configurator-app #6). Set it over USB or Bluetooth with `$PSRFS,0,altprotocol,3` then `$PSRFC,SAV`.\n- **T-Echo and ThinkNode M3** run the same build but were not tested for this release.\n"
   },
   "baseUrl": "https://raw.githubusercontent.com/slash-bit/SoftRF-T1000/main/Binaries/",
   "packages": [
@@ -33,13 +35,13 @@
       "formats": {
         "zip": {
           "file": "SoftRF-nrf52-s140v6.zip",
-          "size": 684644,
-          "sha256": "d070c1037493bce71befef411ca9f3402d7e651f0f79ef8d6b0c4dc2ac47b2d8"
+          "size": 687476,
+          "sha256": "6b6d81fc29d7e6238915204383ce29330eeb457cb4daca012edf460be55d9862"
         },
         "uf2": {
           "file": "SoftRF-nrf52-s140v6.uf2",
-          "size": 1368064,
-          "sha256": "502ba663cd6d0067895fa093b55a5cd8db0057bfe8b614b55bfad3b584703768"
+          "size": 1373696,
+          "sha256": "ac8d783f4e83401ba99f037fbb81cc35d9193e9504b42750c21f77368bb3932e"
         }
       }
     },
@@ -58,13 +60,13 @@
       "formats": {
         "zip": {
           "file": "SoftRF-nrf52-s140v7.zip",
-          "size": 684644,
-          "sha256": "3898ce0c883a7b035a6ba8b8bfdad5e7c8d6c64e66cbc1cc9f634cb56b1e3fa3"
+          "size": 687476,
+          "sha256": "e6b7eb788b206ba577e8158fb622b3f264cc87e813101e3983ab9cf6c879e963"
         },
         "uf2": {
           "file": "SoftRF-nrf52-s140v7.uf2",
-          "size": 1368064,
-          "sha256": "3371ea428ce9464a68c05b7ca00ea3cb7de40ab184d1c2413764bc3b85918ee6"
+          "size": 1373696,
+          "sha256": "e51877c9525894f970499841baae6575945aa00dc33833178b7667cbf11d1b8f"
         }
       }
     }

@@ -1,6 +1,6 @@
 {
-  "versionCode": 902,
-  "versionName": "SoftRF-VB09-02",
+  "versionCode": 903,
+  "versionName": "SoftRF-VB09-03",
   "apkUrl": "https://github.com/slash-bit/SoftRF-T1000/raw/main/Binaries/SoftRF.ino.zip",
-  "notes": "Slot timing on air is now accurate to a few milliseconds; Restarts are much faster, and the GPS fix comes back in seconds; Clearer LEDs and button feedback, and the button is safer in flight"
+  "notes": "X1: ADS-B together with FLARM or ADS-L; X1: ADS-B receives about 6 times more aircraft messages; T1000-E with FANET as the main protocol no longer hangs at boot; FANET aircraft show in XCTrack and other NMEA apps from their first position; X1: battery percentage from a measured X1 curve"
 }
